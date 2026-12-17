@@ -1,0 +1,180 @@
+{
+  "config": {
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "downloader_set": {
+      "api_key": "API Key",
+      "api_key_enable": "Use API Key",
+      "host": "Host",
+      "password": "Password",
+      "path": "Download Path",
+      "ssl": "SSL",
+      "title": "Downloader Setting",
+      "type": "Downloader Type",
+      "username": "Username"
+    },
+    "manage_set": {
+      "delete_bad_torrent": "Delete Bad Torrent",
+      "enable": "Enable",
+      "eps": "EPS complete",
+      "group_tag": "Add Group Tag",
+      "method": "Rename Method",
+      "title": "Manage Setting"
+    },
+    "normal_set": {
+      "debug": "Debug",
+      "rename_interval": "Interval Time of Rename",
+      "rss_interval": "Interval Time of Rss",
+      "title": "Normal Setting",
+      "web_port": "WebUI Port"
+    },
+    "notification_set": {
+      "chat_id": "Chat ID",
+      "enable": "Enable",
+      "title": "Notification Setting",
+      "token": "Token",
+      "type": "Type"
+    },
+    "parser_set": {
+      "enable": "Enable",
+      "exclude": "Exclude",
+      "language": "Language",
+      "source": "Source",
+      "title": "Parser Setting",
+      "token": "Token",
+      "type": "Parser Type",
+      "url": "Custom Url"
+    },
+    "proxy_set": {
+      "enable": "Enable",
+      "host": "Host",
+      "password": "Password",
+      "port": "Port",
+      "title": "Proxy Setting",
+      "type": "Proxy Type",
+      "username": "Username"
+    }
+  },
+  "downloader": {
+    "hit": "Please set up the downloader"
+  },
+  "homepage": {
+    "rule": {
+      "apply": "Apply",
+      "delete": "Delete",
+      "delete_hit": "Delete Local File?",
+      "disable": "Disable",
+      "edit_rule": "Edit Rule",
+      "enable": "Enable",
+      "enable_hit": "Do you want to enable this rule?",
+      "enable_rule": "Enable Rule",
+      "exclude": "Exclude",
+      "no_btn": "No",
+      "official_title": "Official Title",
+      "offset": "Offset",
+      "season": "Season",
+      "year": "Year",
+      "yes_btn": "Yes"
+    }
+  },
+  "log": {
+    "bug_repo": "Bug Report",
+    "contact_info": "Contact Infomation",
+    "copy": "Copy",
+    "go": "Go",
+    "join": "Join",
+    "reset": "Reset",
+    "title": "Log",
+    "update_now": "Update Now"
+  },
+  "login": {
+    "login_btn": "Login",
+    "password": "Password",
+    "title": "Login",
+    "username": "Username"
+  },
+  "notify": {
+    "copy_failed": "Your browser does not support Clipboard API!",
+    "copy_success": "Copy Success!",
+    "login_failed": "Login Failed!",
+    "login_success": "Login Success!",
+    "password_length_error": "Password must be at least 8 characters long!",
+    "please_enter": "Please Enter {0}!",
+    "please_update": "Please Update AutoBangumi!",
+    "rss_link": "RSS Link",
+    "update_failed": "Update Failed!",
+    "update_success": "Update Success!"
+  },
+  "calendar": {
+    "description": "AutoBangumi shows grouped by TMDB season dates",
+    "empty": "No anime data yet",
+    "load_error": "Failed to load the calendar. Please try again.",
+    "loading": "Loading weekday information...",
+    "pending": "Weekday pending",
+    "refresh": "Refresh",
+    "summary": "{total} shows, {resolved} grouped, {unknown} unknown",
+    "title": "Anime Calendar",
+    "unknown": "Unknown weekday",
+    "weekdays": {
+      "星期一": "Monday",
+      "星期二": "Tuesday",
+      "星期三": "Wednesday",
+      "星期四": "Thursday",
+      "星期五": "Friday",
+      "星期六": "Saturday",
+      "星期日": "Sunday"
+    }
+  },
+  "rss": {
+    "deduplicate": "Cross-aggregate deduplication",
+    "delete": "Delete",
+    "disable": "Disable",
+    "enable": "Enable",
+    "name": "Name",
+    "selectbox": "Select",
+    "status": "Status",
+    "title": "RSS Item",
+    "url": "Url"
+  },
+  "sidebar": {
+    "calendar": "Calendar",
+    "config": "Config",
+    "downloader": "Downloader",
+    "homepage": "HomePage",
+    "log": "Log",
+    "logout": "Logout",
+    "rss": "RSS Manager",
+    "title": "Menu"
+  },
+  "topbar": {
+    "add": {
+      "aggregate": "Aggregate RSS",
+      "aggregate_deduplicate": "Deduplicate with other aggregate RSS",
+      "button": "Add",
+      "collect": "Collect",
+      "name": "Name",
+      "parser": "Parser",
+      "placeholder_link": "Please enter the RSS link",
+      "placeholder_name": "Optional",
+      "rss_link": "RSS Link",
+      "subscribe": "Subscribe",
+      "title": "Add RSS"
+    },
+    "pause": "Pause",
+    "profile": {
+      "password": "Password",
+      "pop_title": "Change Account",
+      "title": "Profile",
+      "update_btn": "Update",
+      "username": "Username"
+    },
+    "refresh_poster": "Refresh Poster",
+    "reset_rule": "Reset Rule",
+    "restart": "Restart",
+    "search": {
+      "placeholder": "Type to search"
+    },
+    "shutdown": "Shutdown",
+    "start": "Start"
+  }
+}

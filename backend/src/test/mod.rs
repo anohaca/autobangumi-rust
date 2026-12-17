@@ -1,0 +1,14 @@
+mod test_ani_rss_cache;
+mod test_bark;
+mod test_database;
+mod test_lan_auth;
+mod test_local_episodes;
+mod test_multilingual_title_match;
+mod test_qb_api_key;
+mod test_raw_parser;
+mod test_rss_engine;
+mod test_title_parser;
+mod test_tmdb;
+mod test_tmdb_candidate;
+mod test_torrent_download_failure;
+mod test_torrent_parser;

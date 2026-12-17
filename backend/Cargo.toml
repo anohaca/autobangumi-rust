@@ -1,0 +1,45 @@
+[package]
+name = "autobangumi-backend"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+axum = "0.8"
+bytes = "1.12.1"
+futures-util = { version = "0.3.33", default-features = false, features = ["std"] }
+log = "0.4.33"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+quick-xml = { version = "0.37", features = ["serialize"] }
+regex = "1.13.1"
+md5 = "0.7.0"
+reqwest = { version = "0.13.4", default-features = false, features = [
+    "blocking",
+    "form",
+    "json",
+    "multipart",
+    "cookies",
+    "query",
+    "rustls",
+    "socks",
+] }
+thiserror = "2.0.19"
+url = "2.5.8"
+base64 = "0.22"
+bcrypt = "0.15"
+jsonwebtoken = "9.3"
+rand = "0.8"
+chrono = "0.4"
+cookie = "0.18"
+unicode-normalization = "0.1"
+fancy-regex = "0.14"
+scraper = "0.21"
+tokio = { version = "1", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+
+[dev-dependencies]
+mockito = "1.7.2"
+tower = { version = "0.5", features = ["util"] }

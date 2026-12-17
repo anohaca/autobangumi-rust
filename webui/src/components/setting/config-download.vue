@@ -1,0 +1,97 @@
+<script lang="ts" setup>
+import type { Downloader, DownloaderType } from '#/config';
+import type { SettingItem } from '#/components';
+
+const { t } = useMyI18n();
+const { getSettingGroup } = useConfigStore();
+
+const downloader = getSettingGroup('downloader');
+const downloaderType: DownloaderType = ['qbittorrent'];
+
+const items = computed<SettingItem<Downloader>[]>(() => [
+  {
+    configKey: 'type',
+    label: () => t('config.downloader_set.type'),
+    type: 'select',
+    css: 'w-115',
+    prop: {
+      items: downloaderType,
+    },
+  },
+  {
+    configKey: 'host',
+    label: () => t('config.downloader_set.host'),
+    type: 'input',
+    prop: {
+      type: 'text',
+      placeholder: '127.0.0.1:8989',
+    },
+  },
+  {
+    configKey: 'api_key_enable',
+    label: () => t('config.downloader_set.api_key_enable'),
+    type: 'switch',
+  },
+  ...(downloader.value.api_key_enable
+    ? [
+        {
+          configKey: 'api_key' as const,
+          label: () => t('config.downloader_set.api_key'),
+          type: 'input' as const,
+          prop: {
+            type: 'password',
+            placeholder: 'qbt_...',
+          },
+          bottomLine: true,
+        },
+      ]
+    : [
+        {
+          configKey: 'username' as const,
+          label: () => t('config.downloader_set.username'),
+          type: 'input' as const,
+          prop: {
+            type: 'text',
+            placeholder: 'admin',
+          },
+        },
+        {
+          configKey: 'password' as const,
+          label: () => t('config.downloader_set.password'),
+          type: 'input' as const,
+          prop: {
+            type: 'password',
+            placeholder: 'password',
+          },
+          bottomLine: true,
+        },
+      ]),
+  {
+    configKey: 'path',
+    label: () => t('config.downloader_set.path'),
+    type: 'input',
+    prop: {
+      type: 'text',
+      placeholder: '/downloads/Bangumi',
+    },
+  },
+  {
+    configKey: 'ssl',
+    label: () => t('config.downloader_set.ssl'),
+    type: 'switch',
+  },
+]);
+</script>
+
+<template>
+  <ab-fold-panel :title="$t('config.downloader_set.title')">
+    <div space-y-12>
+      <ab-setting
+        v-for="i in items"
+        :key="i.configKey"
+        v-bind="i"
+        v-model:data="downloader[i.configKey]"
+      ></ab-setting>
+    </div>
+  </ab-fold-panel>
+</template>

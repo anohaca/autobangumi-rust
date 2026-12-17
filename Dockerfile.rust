@@ -1,0 +1,70 @@
+# syntax=docker/dockerfile:1
+
+# Build the frontend from its lockfile inside Docker so an image build never
+# depends on a host-generated webui/dist directory.
+FROM node:20-bookworm-slim AS webui-builder
+
+WORKDIR /build/webui
+RUN corepack enable
+COPY webui/package.json webui/pnpm-lock.yaml ./
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile --ignore-scripts
+COPY webui ./
+RUN pnpm build
+
+# Compile the Rust backend in a Linux container so the resulting executable
+# can run inside Apple Container's Linux VM.
+FROM rust:bookworm AS builder
+
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+ARG ALL_PROXY
+ARG CARGO_HTTP_PROXY
+ARG AUTOBANGUMI_VERSION=3.1.18-maintained
+ENV HTTP_PROXY=${HTTP_PROXY} \
+    HTTPS_PROXY=${HTTPS_PROXY} \
+    NO_PROXY=${NO_PROXY} \
+    ALL_PROXY=${ALL_PROXY} \
+    CARGO_HTTP_PROXY=${CARGO_HTTP_PROXY} \
+    AUTOBANGUMI_VERSION=${AUTOBANGUMI_VERSION}
+
+WORKDIR /build/backend
+
+# Copy the complete Rust source tree before compiling. This keeps the final
+# binary tied to the actual application source rather than a cache stub.
+COPY backend/Cargo.toml backend/Cargo.lock ./
+COPY backend/src ./src
+RUN cargo build --release --locked
+
+FROM debian:bookworm-slim AS runtime
+
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG NO_PROXY
+ARG ALL_PROXY
+ENV LANG=C.UTF-8 \
+    TZ=Asia/Shanghai \
+    AB_WEBUI_PORT=7892
+
+WORKDIR /app
+
+RUN HTTP_PROXY="${HTTP_PROXY}" \
+    HTTPS_PROXY="${HTTPS_PROXY}" \
+    NO_PROXY="${NO_PROXY}" \
+    ALL_PROXY="${ALL_PROXY}" \
+    apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates tzdata \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /app/config /app/data
+
+COPY --from=builder /build/backend/target/release/autobangumi-backend /usr/local/bin/autobangumi-backend
+
+# The Rust server serves the frontend built from the same source tree/image
+# build, making the container artifact reproducible from a clean checkout.
+COPY --from=webui-builder /build/webui/dist ./dist
+
+EXPOSE 7892
+VOLUME ["/app/config", "/app/data"]
+
+ENTRYPOINT ["/usr/local/bin/autobangumi-backend"]
