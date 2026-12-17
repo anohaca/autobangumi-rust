@@ -721,11 +721,7 @@ pub fn torrents_from_xml(
 
     let mut torrents = Vec::new();
 
-    for ((title, torrent_url), homepage) in titles
-        .into_iter()
-        .zip(urls.into_iter())
-        .zip(homepages.into_iter())
-    {
+    for ((title, torrent_url), homepage) in titles.into_iter().zip(urls).zip(homepages) {
         if matcher.is_match(&title) {
             continue;
         }

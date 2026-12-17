@@ -648,7 +648,7 @@ impl AniRssMetadataCache {
 
         let mut items = Vec::with_capacity(rules.len());
 
-        for (rule, payload) in rules.iter().zip(rule_payloads.into_iter()) {
+        for (rule, payload) in rules.iter().zip(rule_payloads) {
             let key = Self::rule_key(rule);
 
             let mut metadata = match entries.get(&key) {

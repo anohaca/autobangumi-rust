@@ -55,7 +55,7 @@ impl TorrentDatabase {
             ));
         }
 
-        for (target, saved) in datas.iter_mut().zip(saved.into_iter()) {
+        for (target, saved) in datas.iter_mut().zip(saved) {
             *target = saved;
         }
 
@@ -92,7 +92,7 @@ impl TorrentDatabase {
             ));
         }
 
-        for (target, saved) in datas.iter_mut().zip(saved.into_iter()) {
+        for (target, saved) in datas.iter_mut().zip(saved) {
             *target = saved;
         }
 

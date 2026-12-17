@@ -346,7 +346,7 @@ fn table_columns(connection: &Connection, table: &str) -> Result<Vec<String>, St
         })
         .map_err(|error| error.to_string())?;
     rows.filter_map(|row| match row {
-        Ok((name, hidden)) if hidden == 0 => Some(Ok(name)),
+        Ok((name, 0)) => Some(Ok(name)),
         Ok(_) => None,
         Err(error) => Some(Err(error.to_string())),
     })
